@@ -1,0 +1,14 @@
+main\java\com\saudeplus\modelo\Paciente.class
+main\java\com\saudeplus\modelo\LembreteMedicacao.class
+main\java\com\saudeplus\modelo\Medicacao.class
+main\java\com\saudeplus\dao\UsuarioDAO.class
+main\java\com\saudeplus\banco\ConexaoBanco.class
+main\java\com\saudeplus\modelo\LembreteTratamento.class
+main\java\com\saudeplus\dao\MedicacaoDAO.class
+main\java\com\saudeplus\modelo\Usuario.class
+main\java\com\saudeplus\modelo\Tratamento.class
+main\java\com\saudeplus\modelo\LembreteConsulta.class
+main\java\com\saudeplus\dao\TratamentoDAO.class
+main\java\com\saudeplus\dao\LembreteDAO.class
+main\java\com\saudeplus\Main.class
+main\java\com\saudeplus\modelo\Lembrete.class
