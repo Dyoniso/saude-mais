@@ -12,20 +12,23 @@ public class Usuario extends Paciente {
 
     private List<Tratamento> tratamentos;
     private List<Lembrete> lembretesAvulsos;
+    private List<Medicacao> medicacoes;
 
     // -------------------------------------------------------------------------
     // Construtores
     // -------------------------------------------------------------------------
 
     public Usuario() {
-        this.tratamentos     = new ArrayList<>();
+        this.tratamentos      = new ArrayList<>();
         this.lembretesAvulsos = new ArrayList<>();
+        this.medicacoes       = new ArrayList<>();
     }
 
     public Usuario(int idPaciente, String nome, String cpf, String senha) {
         super(idPaciente, nome, cpf, senha);
-        this.tratamentos     = new ArrayList<>();
+        this.tratamentos      = new ArrayList<>();
         this.lembretesAvulsos = new ArrayList<>();
+        this.medicacoes       = new ArrayList<>();
     }
 
     // -------------------------------------------------------------------------
@@ -101,5 +104,17 @@ public class Usuario extends Paciente {
 
     public void adicionarLembreteAvulso(Lembrete lembrete) {
         lembretesAvulsos.add(lembrete);
+    }
+
+    public List<Medicacao> getMedicacoes() {
+        return medicacoes;
+    }
+
+    public void setMedicacoes(List<Medicacao> medicacoes) {
+        this.medicacoes = medicacoes;
+    }
+
+    public void adicionarMedicacao(Medicacao medicacao) {
+        medicacoes.add(medicacao);
     }
 }

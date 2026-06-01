@@ -33,16 +33,14 @@ public class LembreteMedicacao extends Lembrete {
         System.out.println("[LEMBRETE - MEDICACAO] "
                 + "Tomar '"
                 + (medicacao != null ? medicacao.getNomeRemedio() : "N/A")
-                + "' | Dosagem: "
-                + (medicacao != null ? medicacao.getDosagem() : "N/A")
-                + " | Horario: " + getDataHora().format(FMT)
+                + "' | Horario: " + getDataHora().format(FMT)
                 + " | Status: " + getStatus());
     }
 
     @Override
     public String getDescricao() {
         if (medicacao == null) return "Medicamento N/A";
-        return medicacao.getNomeRemedio() + " " + medicacao.getDosagem();
+        return medicacao.getNomeRemedio();
     }
 
     // -------------------------------------------------------------------------

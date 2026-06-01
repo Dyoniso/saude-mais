@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS paciente (
     senha       VARCHAR(255) NOT NULL
 );
 
+-- Mantido por compatibilidade retroativa (nao utilizado no fluxo principal).
 CREATE TABLE IF NOT EXISTS tratamento (
     id_tratamento SERIAL       PRIMARY KEY,
     tipo_doenca   VARCHAR(200) NOT NULL,
@@ -20,16 +21,31 @@ CREATE TABLE IF NOT EXISTS tratamento (
         REFERENCES paciente(id_paciente) ON DELETE CASCADE
 );
 
+-- Medicamento cadastrado pelo paciente.
+-- frequencia_unidade: DIARIA | SEMANAL | MENSAL
+-- frequencia_intervalo: a cada N unidades (ex: 2 = a cada 2 dias)
+-- especialidade: indicacao medica (ex: Cardiologista, Oftalmologista)
 CREATE TABLE IF NOT EXISTS medicacao (
-    id_medicacao  SERIAL       PRIMARY KEY,
-    nome_remedio  VARCHAR(200) NOT NULL,
-    dosagem       VARCHAR(100) NOT NULL,
-    data_hora_uso TIMESTAMP    NOT NULL,
-    id_tratamento INT
-        REFERENCES tratamento(id_tratamento) ON DELETE CASCADE
+    id_medicacao         SERIAL       PRIMARY KEY,
+    nome_remedio         VARCHAR(200) NOT NULL,
+    dosagem              VARCHAR(100) NOT NULL,
+    especialidade        VARCHAR(200),
+    frequencia_unidade   VARCHAR(10)  NOT NULL DEFAULT 'DIARIA',
+    frequencia_intervalo INT          NOT NULL DEFAULT 1,
+    data_inicio          DATE         NOT NULL DEFAULT CURRENT_DATE,
+    id_paciente          INT REFERENCES paciente(id_paciente) ON DELETE CASCADE,
+    id_tratamento        INT REFERENCES tratamento(id_tratamento) ON DELETE CASCADE
 );
 
--- Herança de Lembrete mapeada com single-table inheritance.
+-- Horarios de uso de cada medicacao (relacao 1:N).
+CREATE TABLE IF NOT EXISTS horario_medicacao (
+    id_horario   SERIAL PRIMARY KEY,
+    id_medicacao INT    NOT NULL
+        REFERENCES medicacao(id_medicacao) ON DELETE CASCADE,
+    horario      TIME   NOT NULL
+);
+
+-- Heranca de Lembrete mapeada com single-table inheritance.
 -- tipo_lembrete discrimina: MEDICACAO | TRATAMENTO | CONSULTA
 CREATE TABLE IF NOT EXISTS lembrete (
     id_lembrete   SERIAL      PRIMARY KEY,
@@ -39,13 +55,13 @@ CREATE TABLE IF NOT EXISTS lembrete (
     -- LembreteMedicacao
     id_medicacao  INT
         REFERENCES medicacao(id_medicacao) ON DELETE CASCADE,
-    -- lembretes vinculados a um tratamento
+    -- Lembretes vinculados a um tratamento (retrocompatibilidade)
     id_tratamento INT
         REFERENCES tratamento(id_tratamento) ON DELETE CASCADE,
     -- LembreteConsulta
     especialidade VARCHAR(200),
     nome_medico   VARCHAR(200),
-    -- lembretes avulsos (sem tratamento)
+    -- Lembretes avulsos do paciente
     id_paciente   INT
         REFERENCES paciente(id_paciente) ON DELETE CASCADE
 );
